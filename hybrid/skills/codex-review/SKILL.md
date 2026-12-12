@@ -1,6 +1,6 @@
 ---
 name: codex-review
-description: Run Codex's built-in code reviewer (gpt-6.1-sol at max effort, read-only) in the background on finished work, then fix only what real use would hit. Use when a big chunk of your own code work is done, such as a branch before its PR, and on /codex-review.
+description: Run Codex's built-in code reviewer (gpt-6.3-astra at max effort, read-only) in the background on finished work, then fix only what real use would hit. Use when a big chunk of your own code work is done, such as a branch before its PR, and on /codex-review.
 argument-hint: "[--base <branch> | --uncommitted | --commit <sha>]"
 ---
 
@@ -30,7 +30,7 @@ Use the Bash tool with `run_in_background: true`, from inside the repo. On Windo
 bash ~/.claude/skills/codex-review/review.sh --base main
 ```
 
-review.sh runs Codex's built-in reviewer (`codex exec review`) read-only on gpt-6.1-sol at max and saves the report in the repo's `.git/codex-reviews/`.
+review.sh runs Codex's built-in reviewer (`codex exec review`) read-only on gpt-6.3-astra at max and saves the report in the repo's `.git/codex-reviews/`.
 
 Keep working while it runs; a review takes from about a minute to ten. Avoid rewriting the files under review in the meantime, because the reviewer reads the live working tree. In a main session, don't poll: you are notified when it exits. In a subagent or scripted run with nothing else to do, wait for it to exit before your final reply; ending the turn loses the result.
 

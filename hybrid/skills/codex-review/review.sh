@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run Codex's built-in reviewer on one change: read-only sandbox, gpt-6.1-sol at max effort, no custom prompt
+# Run Codex's built-in reviewer on one change: read-only sandbox, gpt-6.3-astra at max effort, no custom prompt
 # (a prompt would replace the built-in review request, so only target flags are accepted).
 # Usage, from inside the repo: review.sh [--uncommitted | --base <branch> | --commit <sha> [--title <subject>]]
 # The default target is --uncommitted. The report goes to <main git dir>/codex-reviews/<UTC stamp>.md (shared by all
@@ -34,7 +34,7 @@ with_timeout() { if command -v timeout >/dev/null 2>&1; then timeout 1800 "$@"; 
 cd "$REPO" || exit 3
 # Exec-level options (-s, -C) must come before the word "review".
 with_timeout "$CODEX" exec -s read-only -C "$REPO" review "$@" \
-  -m gpt-6.1-sol -c model_reasoning_effort=max -c review_model=gpt-6.1-sol \
+  -m gpt-6.3-astra -c model_reasoning_effort=max -c review_model=gpt-6.3-astra \
   -o "$REPORT" --json </dev/null >"$LOG" 2>&1
 rc=$?
 if [ "$rc" -eq 0 ] && [ -s "$REPORT" ]; then
